@@ -108,12 +108,12 @@ body.on-times .atmo{opacity:var(--sf,1);will-change:transform,opacity}
    damit sie auch in der Homescreen-App ab oben sichtbar ist */
 .glow{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease;-webkit-mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px));mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px))}
 /* Zentrum unterhalb der Statusleiste, damit der hellste Teil in der Homescreen-App sichtbar ist */
-.g-fajr{background:radial-gradient(120% 85% at 50% calc(env(safe-area-inset-top,0px) + 0px),rgba(70,65,150,.5),rgba(70,65,150,.14) 45%,transparent 78%),radial-gradient(90% 60% at 30% calc(env(safe-area-inset-top,0px) + 60px),rgba(190,120,150,.22),transparent 70%)}
-.g-shuruq{background:radial-gradient(120% 85% at 60% calc(env(safe-area-inset-top,0px) + 0px),rgba(240,170,110,.30),rgba(240,170,110,.09) 45%,transparent 78%)}
-.g-dhuhr{background:radial-gradient(120% 85% at 60% calc(env(safe-area-inset-top,0px) + 0px),rgba(130,175,230,.38),rgba(130,175,230,.11) 45%,transparent 78%)}
-.g-asr{background:radial-gradient(120% 85% at 65% calc(env(safe-area-inset-top,0px) + 0px),rgba(205,185,135,.30),rgba(150,170,200,.10) 50%,transparent 80%)}
-.g-maghrib{background:radial-gradient(85% 75% at 75% calc(env(safe-area-inset-top,0px) + 40px),rgba(240,140,80,.42),rgba(240,140,80,.13) 45%,transparent 78%),radial-gradient(90% 75% at 20% calc(env(safe-area-inset-top,0px) + 30px),rgba(70,90,165,.42),rgba(70,90,165,.13) 45%,transparent 78%)}
-.g-isha{background:radial-gradient(120% 85% at 40% calc(env(safe-area-inset-top,0px) + 40px),rgba(35,50,110,.6),rgba(35,50,110,.18) 45%,transparent 78%)}
+.g-fajr{background:radial-gradient(130% 90% at 40% calc(env(safe-area-inset-top,0px) + 0px),rgba(84,76,190,.56),rgba(84,76,190,.17) 45%,transparent 80%),radial-gradient(100% 55% at 22% calc(env(safe-area-inset-top,0px) + 120px),rgba(232,128,160,.27),transparent 70%)}
+.g-shuruq{background:radial-gradient(120% 85% at 60% calc(env(safe-area-inset-top,0px) + 0px),rgba(255,176,104,.39),rgba(255,176,104,.11) 45%,transparent 78%)}
+.g-dhuhr{background:radial-gradient(120% 85% at 55% calc(env(safe-area-inset-top,0px) + 0px),rgba(96,162,255,.44),rgba(96,162,255,.14) 45%,transparent 78%)}
+.g-asr{background:radial-gradient(120% 85% at 65% calc(env(safe-area-inset-top,0px) + 0px),rgba(238,200,116,.38),rgba(170,185,215,.12) 50%,transparent 80%)}
+.g-maghrib{background:radial-gradient(85% 75% at 75% calc(env(safe-area-inset-top,0px) + 40px),rgba(255,126,58,.5),rgba(255,126,58,.15) 45%,transparent 78%),radial-gradient(90% 75% at 20% calc(env(safe-area-inset-top,0px) + 30px),rgba(86,98,214,.46),rgba(86,98,214,.14) 45%,transparent 78%)}
+.g-isha{background:radial-gradient(120% 85% at 40% calc(env(safe-area-inset-top,0px) + 40px),rgba(40,60,156,.66),rgba(40,60,156,.2) 45%,transparent 78%)}
 body.ph-fajr .g-fajr,body.ph-shuruq .g-shuruq,body.ph-dhuhr .g-dhuhr,body.ph-asr .g-asr,body.ph-maghrib .g-maghrib,body.ph-isha .g-isha{opacity:1}
 .nightsky{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease}
 .nightsky i{position:absolute;border-radius:50%;background:#fff}
