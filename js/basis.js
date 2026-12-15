@@ -82,7 +82,7 @@ $("homeBtn").addEventListener("click",()=>{if(history.state&&history.state.v==="
   const upd=()=>{tick=false;if(view!=="times")return;const y=Math.max(0,window.scrollY);
     // Ab 220 px ist die Parallaxe unsichtbar (Licht ganz weg): weiteres Scrollen braucht keine Schreibzugriffe mehr
     if(y===lastY||(y>=220&&lastY>=220))return;lastY=y;
-    a.style.transition="none";a.style.setProperty("--sf",Math.max(0,1-y/220).toFixed(3));a.style.transform=y?`translateY(${(-y*.25).toFixed(1)}px)`:""};
+    document.body.style.setProperty("--nb",Math.min(1,y/180).toFixed(3));a.style.transition="none";a.style.setProperty("--sf",Math.max(0,1-y/220).toFixed(3));a.style.transform=y?`translateY(${(-y*.25).toFixed(1)}px)`:""};
   window.addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 })();
 window.addEventListener("popstate",e=>setView(e.state&&TABS.includes(e.state.v)?e.state.v:"times"));
