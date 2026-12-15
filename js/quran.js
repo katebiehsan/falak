@@ -27,7 +27,7 @@ function renderIndex(){
   const q=norm($("search").value||"");
   if(!surahKeys||surahKeys.length!==surahList.length)surahKeys=surahList.map(s=>norm(s.en)+"|"+norm(SURAH_DE[s.n-1]));
   const list=surahList.filter((s,i)=>!q||String(s.n)===q||surahKeys[i].includes(q));
-  setHTML($("surahs"),list.length?list.map(s=>`<button class="surah" data-n="${s.n}"><span class="no"><span>${s.n}</span></span><span class="nm"><b>${esc(s.en)}</b><span>${esc(SURAH_DE[s.n-1]||s.m)}</span></span><span class="rt"><span class="ar">${esc(arName(s.ar))}</span></span></button>`).join("")
+  setHTML($("surahs"),list.length?list.map(s=>`<button class="surah" data-n="${s.n}"><span class="no"><span>${s.n}</span></span><span class="nm"><b>${esc(s.en)}</b><span>${(SURAH_DE[s.n-1]||s.m)===s.en?"":esc(SURAH_DE[s.n-1]||s.m)}</span></span><span class="rt"><span class="ar">${esc(arName(s.ar))}</span></span></button>`).join("")
     :`<p class="empty">Keine Sure gefunden.</p>`);
   const box=$("resume");let h="";
   const card=(lbl,p,kind)=>surahList[p.s-1]?`<button class="resume" data-kind="${kind}"><small>${lbl}</small><b>${esc(surahList[p.s-1].en)} <span>· Vers ${p.a}</span></b></button>`:"";
@@ -189,7 +189,7 @@ $("marksBack").addEventListener("click",()=>{showPane("q-index");window.scrollTo
 /* ================= Sicherung ================= */
 $("storeHint").textContent=standalone?"Markierungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie beim Gerätewechsel.":"Tipp: Als App auf dem Homescreen bleiben Markierungen zuverlässiger gespeichert als in Safari.";
 $("backupBtn").addEventListener("click",async()=>{
-  const data=JSON.stringify({app:"falak",v:1,date:new Date().toISOString(),marks,bookmark,resume,prefs,settings,loc},null,1);
+  const data=JSON.stringify({app:"falak",v:1,date:new Date().toISOString(),marks,bookmark,resume,prefs,settings,loc,adj},null,1);
   const name=`falak-sicherung-${new Date().toISOString().slice(0,10)}.json`;
   const file=new File([data],name,{type:"application/json"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Falak-Sicherung"});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -205,7 +205,17 @@ $("restoreIn").addEventListener("change",async e=>{
     marks=Object.assign({},marks,okM);store.set("marks",marks);
     if(okP(j.bookmark)){bookmark=okP(j.bookmark);store.set("bookmark",bookmark)}
     if(okP(j.resume)){resume=okP(j.resume);store.set("resume",resume)}
-    updateMarksCount();renderMarks();toast(`${Object.keys(okM).length} Markierungen geladen`);
+    // Einstellungen, Ort und Minuten-Anpassung (ältere Sicherungen haben nicht alles): jeweils geprüft, bevor sie übernommen werden
+    let more=false;
+    if(j.prefs&&typeof j.prefs==="object"){const p=j.prefs;["ar","tr","de","en"].forEach(k=>{if(typeof p[k]==="boolean")prefs[k]=p[k]});
+      if(Number.isFinite(+p.size))prefs.size=Math.max(18,Math.min(36,Math.round(+p.size/2)*2));
+      if(!prefs.ar&&!prefs.tr&&!prefs.de&&!prefs.en)prefs.ar=true;store.set("prefs",prefs);applyPrefs();more=true}
+    if(j.settings&&Number.isFinite(+j.settings.hijri)){settings.hijri=Math.max(-2,Math.min(2,Math.round(+j.settings.hijri)));store.set("hijri",settings.hijri);evCache=null;more=true}
+    if(j.adj&&typeof j.adj==="object"){const a={};ARC.forEach(k=>{const m=Math.round(+j.adj[k]);if(m&&Math.abs(m)<=30)a[k]=m});adj=a;store.set("adj",adj);tCache.clear();more=true}
+    const L=j.loc;if(L&&typeof L.name==="string"&&Number.isFinite(+L.lat)&&Number.isFinite(+L.lon)&&Math.abs(+L.lat)<=90&&Math.abs(+L.lon)<=180){
+      loc={name:L.name.slice(0,80),lat:+(+L.lat).toFixed(4),lon:+(+L.lon).toFixed(4)};store.set("loc",loc);tCache.clear();updateQiblaTarget();more=true}
+    if(more)renderTimes();
+    updateMarksCount();renderMarks();toast(`${Object.keys(okM).length} Markierungen${more?" und Einstellungen":""} geladen`);
   }catch(err){toast("Diese Datei ist keine Falak-Sicherung")}
   e.target.value="";
 });

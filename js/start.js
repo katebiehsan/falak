@@ -16,5 +16,5 @@ qHint();
 setInterval(()=>{if(view==="times"&&!document.hidden)renderTimes()},15000);
 let awayAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){awayAt=Date.now();return}
-  if(view==="times"){renderTimes();checkMoved();if(Date.now()-awayAt>5*6e4)qHint()}});
+  if(view==="times"){renderTimes();checkMoved();loadHadith();if(Date.now()-awayAt>5*6e4)qHint()}});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
