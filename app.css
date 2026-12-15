@@ -177,7 +177,6 @@ body.ph-isha .nightsky{opacity:1}
 .nl{display:grid;justify-items:start;margin-top:4px}
 .nl>*{grid-area:1/1;margin:0;transition:opacity 180ms ease,filter 180ms ease,transform 220ms var(--ease-out)}
 .qtext{padding:0;text-align:left;color:var(--fg);opacity:0;filter:blur(3px);transform:translateY(5px);pointer-events:none;font-weight:400}
-.qtext.ok{color:var(--accent)}
 .hero.qon .qtext{opacity:1;filter:none;transform:none;pointer-events:auto}
 #nextLine{pointer-events:none}
 /* Im Live-Kompass wird auch der Gebetsname zur Anzeige: groß „60°“, darunter „nach links drehen“; ausgerichtet grün „Qibla“ */
@@ -187,7 +186,6 @@ body.ph-isha .nightsky{opacity:1}
 .hero.qlive .qbig{opacity:1;filter:none;transform:none;pointer-events:auto}
 .hero.qlive .qbig:active{opacity:.4;transition-duration:0ms}
 .hero.qlive h1{opacity:0;filter:blur(6px);transform:translateY(-8px);pointer-events:none}
-.hero.qok .qbig{color:var(--accent)}
 .hero.qon #nextLine{opacity:0;filter:blur(3px);transform:translateY(-5px)}
 .hero.qon .qtext:active{opacity:.4;transition-duration:0ms}
 /* Fußzeile: Quran, darunter Ort · Datum; der Ort ist antippbar (GPS). Woanders: „Du bist in Hamburg · Aktualisieren“ ersetzt die Zeile */
