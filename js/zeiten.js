@@ -86,7 +86,7 @@ function renderArc(day,t,now,live){
   setHTML($("pts"),ARC.map((k,i)=>{
     const m=adj[k]||0,n=k==="dhuhr"&&fri?"Jumu'a":LABEL[k];
     let c="prow";
-    if(live)c+=i===ci?" cur":(i<ci&&!night)?" past":(i===ci+1&&!night)?" up nx":" up"
+    if(live){const nxi=night||ci===ARC.length-1?0:ci+1;c+=i===ci?" cur":i===nxi?" up nx":(i<ci&&!night)?" past":" up"}
     if(adjKey===k)c+=" sel";
     return `<button class="${c}" data-k="${k}" aria-label="${n} ${fT(t[k])}${m?`, angepasst um ${m>0?"plus":"minus"} ${Math.abs(m)} Minuten`:""}. Antippen zum Anpassen"><span class="pn">${n}</span><span class="pt-t">${m?`<em aria-hidden="true">•</em>`:""}${fT(t[k])}</span></button>`;
   }).join(""));
