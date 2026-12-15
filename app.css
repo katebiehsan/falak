@@ -162,7 +162,7 @@ body.ph-isha .nightsky{opacity:1}
 /* Nadel direkt hinter dem Gebetsnamen (Position per Skript, wandert mit der Namenslänge): in Ruhe die Richtung von Norden aus; antippen verwandelt die Zeile „Asr in 1 Std.“ in den Live-Kompass
    („23° nach rechts drehen“), die Nadel zeigt zur Kaaba und wird beim Ausrichten grün. Nadel oder Text antippen beendet. */
 .hero{position:relative}
-.qgo{position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;color:#c7c7cc;opacity:0}
+.qgo{position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;color:#e5e5ea;opacity:0}
 .qgo[hidden]{display:none}
 .qgo.placed{opacity:1;transition:left 220ms var(--ease-out),color 160ms ease,opacity 160ms ease}
 .qgo.placed:active{transform:none;opacity:.4;transition-duration:0ms}
