@@ -23,9 +23,13 @@ async function getHadith(col,num){
   const a=ar&&ar.hadiths&&ar.hadiths[0];
   return{src:`${col.name} ${e.hadithnumber}`,en:e.text.trim(),ar:a&&a.text?a.text.trim():""};
 }
+let hLoading=false;
 async function loadHadith(){
   const day=dayIndex(),cached=store.get("hadith",null);
   if(cached&&cached.day===day)return showHadith(cached);
+  if(hLoading)return;hLoading=true;try{await loadHadithNew(day,cached)}finally{hLoading=false}
+}
+async function loadHadithNew(day,cached){
   const col=HCOL[day%HCOL.length],span=col.max-col.min+1,start=hash(day)%span;let h=null;
   // in Sprüngen suchen, damit leere Abschnitte übersprungen werden
   for(let i=0;i<10&&!h;i++)h=await getHadith(col,col.min+(start+i*173)%span);

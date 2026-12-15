@@ -45,6 +45,8 @@ function state(now){
   if(!cur){cur={k:"isha",t:times(dayStart(-1)).isha,today:false};next={k:"fajr",t:t.fajr}}
   return{cur,next};
 }
+// Anzeige exakt zur Minutenwende und zum Gebetswechsel auffrischen (zusätzlich zum 15-Sekunden-Takt in start.js)
+let tickT=0;
 function renderTimes(){
   const now=new Date(),day=dayStart(dayOffset),t=times(day),live=dayOffset===0,{cur,next}=state(now);
   setText($("locName"),loc.name);
@@ -52,7 +54,10 @@ function renderTimes(){
     $("heroLabel").hidden=true;
     setText($("curName"),LABEL[cur.k]);
     setHTML($("nextLine"),`${LABEL[next.k]} in <b>${fLeft(next.t-now)}</b>`);
+    const rem=next.t-now;clearTimeout(tickT);
+    tickT=setTimeout(()=>{if(view==="times"&&!document.hidden)renderTimes()},Math.max(300,Math.min(rem%6e4||6e4,rem)+60));
   }else{
+    clearTimeout(tickT);
     if(qActive)stopQibla();
     $("heroLabel").hidden=false;setHTML($("heroLabel"),`${dayOffset>0?"Vorschau":"Rückblick"} · <button class="hl-today" id="heroToday">Heute ›</button>`);
     setText($("curName"),F_WDL.format(day));
