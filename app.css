@@ -100,10 +100,10 @@ svg{flex:none}
 .prow:nth-child(3):not(:last-child)::before{background:rgba(255,255,255,.02)}
 .prow:nth-child(4):not(:last-child)::before{background:rgba(255,255,255,.027)}
 .prow.cur{color:var(--fg)}
-.prow.past{color:#141414}
-.prow.up{color:#282828}
+.prow.past{color:rgba(255,255,255,.09)}
+.prow.up{color:rgba(255,255,255,.17)}
 /* nächstes Gebet (auf das der Countdown zielt) etwas heller als die übrigen kommenden */
-.prow.nx{color:#5e5e63}
+.prow.nx{color:rgba(235,235,245,.38)}
 /* gedrückt oder ausgewählt: volle Helligkeit statt grauer Box (Zeilen sind schon bei 20/40, Dimmen wäre unsichtbar) */
 .prow:active,.prow.sel{color:var(--fg)}
 .prow:active{transform:none;transition-duration:0ms}
@@ -167,15 +167,16 @@ body.ph-isha .nightsky{opacity:1}
 .qgo.placed{opacity:1;transition:left 220ms var(--ease-out),color 160ms ease,opacity 160ms ease}
 .qgo.placed:active{transform:none;opacity:.4;transition-duration:0ms}
 .qarrow{width:24px;height:24px;transition:transform 120ms linear}
+/* wie die Tableiste in Yún: Umriss, gefüllt sobald die Qibla getroffen ist */
+.qarrow .f{opacity:var(--qf,0);transition:opacity 90ms linear}
+.qarrow .o{opacity:calc(1 - var(--qf,0));transition:opacity 90ms linear}
 .hero.qon .qgo{color:var(--fg)}
-.hero.qok .qgo{color:var(--accent)}
 /* Hinweis, dass die Nadel antippbar ist: Sie pendelt dreimal leise aus und bleibt dann ruhig; nach dem ersten Qibla-Start entfällt sie */
 @keyframes seek{0%{rotate:0deg}7%{rotate:-12deg}23%{rotate:6.6deg}37%{rotate:-3deg}49%{rotate:1deg}60%,100%{rotate:0deg}}
 @media (prefers-reduced-motion:no-preference){.qgo.hint svg{animation:seek 2.5s ease-in-out 1.2s 3}}
 .nl{display:grid;justify-items:start;margin-top:4px}
 .nl>*{grid-area:1/1;margin:0;transition:opacity 180ms ease,filter 180ms ease,transform 220ms var(--ease-out)}
 .qtext{padding:0;text-align:left;color:var(--fg);opacity:0;filter:blur(3px);transform:translateY(5px);pointer-events:none;font-weight:400}
-.qtext.ok{color:var(--accent)}
 .hero.qon .qtext{opacity:1;filter:none;transform:none;pointer-events:auto}
 #nextLine{pointer-events:none}
 /* Im Live-Kompass wird auch der Gebetsname zur Anzeige: groß „60°“, darunter „nach links drehen“; ausgerichtet grün „Qibla“ */
@@ -185,7 +186,6 @@ body.ph-isha .nightsky{opacity:1}
 .hero.qlive .qbig{opacity:1;filter:none;transform:none;pointer-events:auto}
 .hero.qlive .qbig:active{opacity:.4;transition-duration:0ms}
 .hero.qlive h1{opacity:0;filter:blur(6px);transform:translateY(-8px);pointer-events:none}
-.hero.qok .qbig{color:var(--accent)}
 .hero.qon #nextLine{opacity:0;filter:blur(3px);transform:translateY(-5px)}
 .hero.qon .qtext:active{opacity:.4;transition-duration:0ms}
 /* Fußzeile: Quran, darunter Ort · Datum; der Ort ist antippbar (GPS). Woanders: „Du bist in Hamburg · Aktualisieren“ ersetzt die Zeile */

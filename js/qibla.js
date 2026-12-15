@@ -37,6 +37,8 @@ function drawHeading(){
   if(shown==null)shown=h;else{let d=((h-shown+540)%360)-180;shown+=d}
   const rot=`rotate(${(qTarget-shown).toFixed(1)}deg)`;if(rot!==lastRot){lastRot=rot;$("qGoArrow").style.transform=rot}
   const diff=((qTarget-h+540)%360)-180,ad=Math.abs(diff),ok=!tilted&&ad<=3;
+  // Symbol füllt sich stufenlos, je näher die Richtung kommt (ab 30° Abweichung), ganz gefüllt bei Treffer
+  $("qGoArrow").style.setProperty("--qf",tilted?"0":Math.max(0,Math.min(1,1-(ad-3)/27)).toFixed(2));
   $("qBtn").classList.toggle("ok",ok);$("hero").classList.toggle("qok",ok);
   setText($("qLbl"),tilted?"Handy flach halten":ok?"Richtung stimmt":`nach ${diff>0?"rechts":"links"} drehen`);
   {const bt=tilted?"Flach":ok?"Qibla":`${Math.round(ad)}°`;if($("qBig").textContent!==bt){$("qBig").textContent=bt;placeNeedle()}}
@@ -50,7 +52,7 @@ function qFlash(t){const b=$("qBtn");$("qLbl").textContent=t;b.classList.add("fl
 function stopQibla(){
   if(!qActive)return;
   qActive=false;clearTimeout(qStartT);shown=null;sx=sy=null;wasAligned=false;tilted=false;
-  const b=$("qBtn");b.classList.remove("on","ok","flash");b.setAttribute("aria-pressed","false");$("hero").classList.remove("qon","qok","qlive");placeNeedle();$("qGo").setAttribute("aria-pressed","false");$("qGo").setAttribute("aria-label","Qibla-Kompass starten");
+  const b=$("qBtn");b.classList.remove("on","ok","flash");$("qGoArrow").style.removeProperty("--qf");b.setAttribute("aria-pressed","false");$("hero").classList.remove("qon","qok","qlive");placeNeedle();$("qGo").setAttribute("aria-pressed","false");$("qGo").setAttribute("aria-label","Qibla-Kompass starten");
   qRest();
 }
 async function startQibla(){
