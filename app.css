@@ -27,7 +27,7 @@ html{-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior:none
 /* kein Federn der ganzen Seite, damit auch kein Neuladen per Herunterziehen */
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.3;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top,0px);--tint:#000000}
 /* Oben steht der Himmel bis unter die Statusleiste; erst beim Scrollen wird der Streifen schwarz */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);transition:opacity 160ms ease}
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 20px);z-index:10;pointer-events:none;background:linear-gradient(var(--bg) calc(100% - 20px),transparent);transition:opacity 160ms ease}
 body:not(.scrolled)::before{opacity:0}
 /* Startseite: Streifen dunkelt mit dem Himmel gleichmäßig ab, statt bei 4 px schlagartig schwarz zu werden */
 body.on-times::before{opacity:var(--nb,0);transition:none}
@@ -110,7 +110,7 @@ svg{flex:none}
    Er startet oben in --tint (nahtlos zur Notch-Leiste), das Licht blendet darunter weich ein. Gilt für Safari und Homescreen-App gleich:
    in der App liegt der Himmel unter der Statusleiste, daher dort volle --tint und Verlauf/Licht erst ab der Statusleiste. */
 .atmo{position:absolute;top:0;left:0;right:0;height:calc(48vh + env(safe-area-inset-top,0px));z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 600ms ease;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);background:linear-gradient(var(--tint) env(safe-area-inset-top,0px),transparent calc(env(safe-area-inset-top,0px) + 26.4vh))}
-body.on-times .atmo{opacity:var(--sf,1);will-change:transform,opacity}
+body.on-times .atmo{opacity:1}
 /* Lichtfläche bleibt komplett im sichtbaren Bereich (kein Weichzeichner, keine Ränder über den Bildschirm hinaus),
    damit sie auch in der Homescreen-App ab oben sichtbar ist */
 .glow{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease;-webkit-mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px));mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px))}
