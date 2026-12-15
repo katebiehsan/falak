@@ -94,6 +94,8 @@ svg{flex:none}
 .prow.cur{color:var(--fg)}
 .prow.past{color:#141414}
 .prow.up{color:#282828}
+/* nächstes Gebet (auf das der Countdown zielt) etwas heller als die übrigen kommenden */
+.prow.nx{color:#5e5e63}
 /* gedrückt oder ausgewählt: volle Helligkeit statt grauer Box (Zeilen sind schon bei 20/40, Dimmen wäre unsichtbar) */
 .prow:active,.prow.sel{color:var(--fg)}
 .prow:active{transform:none;transition-duration:0ms}
@@ -144,10 +146,10 @@ body.ph-isha .nightsky{opacity:1}
 .ev span i{font-style:normal}
 .when{font-size:15px;color:var(--fg-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .when.soon{color:var(--fg)}
-.hadith .har{font-family:var(--font-ar);font-size:17px;line-height:2;direction:rtl;text-align:right}
+.hadith .har{font-family:var(--font-ar);font-size:17px;line-height:2;direction:rtl;text-align:right;color:var(--fg-2)}
 .hadith .hen{font-size:15px;line-height:1.6;color:var(--fg-2);margin:0;text-wrap:pretty}
-.hadith.clamp .har{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hadith.clamp .hen{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.hadith.clamp .har{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hadith.clamp .hen{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hadith .more{align-self:flex-start;color:var(--fg-2)}
 /* Nadel direkt hinter dem Gebetsnamen (Position per Skript, wandert mit der Namenslänge): in Ruhe die Richtung von Norden aus; antippen verwandelt die Zeile „Asr in 1 Std.“ in den Live-Kompass
    („23° nach rechts drehen“), die Nadel zeigt zur Kaaba und wird beim Ausrichten grün. Nadel oder Text antippen beendet. */
@@ -233,6 +235,7 @@ body.ph-isha .nightsky{opacity:1}
 .surah .no span{transform:rotate(-45deg);font-variant-numeric:tabular-nums;font-weight:500;color:var(--fg-2);font-size:13px;letter-spacing:-.04em}
 .surah .nm{min-width:0}
 .surah .nm b{display:block;font-size:17px;font-weight:500}
+.surah .nm span:empty{display:none}
 .surah .nm span{display:block;font-size:13px;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .surah .rt{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .surah .ar{line-height:1.35;font-family:var(--font-ar);font-size:17px;color:var(--fg-2);padding-top:0}

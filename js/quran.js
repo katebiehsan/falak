@@ -27,7 +27,7 @@ function renderIndex(){
   const q=norm($("search").value||"");
   if(!surahKeys||surahKeys.length!==surahList.length)surahKeys=surahList.map(s=>norm(s.en)+"|"+norm(SURAH_DE[s.n-1]));
   const list=surahList.filter((s,i)=>!q||String(s.n)===q||surahKeys[i].includes(q));
-  setHTML($("surahs"),list.length?list.map(s=>`<button class="surah" data-n="${s.n}"><span class="no"><span>${s.n}</span></span><span class="nm"><b>${esc(s.en)}</b><span>${esc(SURAH_DE[s.n-1]||s.m)}</span></span><span class="rt"><span class="ar">${esc(arName(s.ar))}</span></span></button>`).join("")
+  setHTML($("surahs"),list.length?list.map(s=>`<button class="surah" data-n="${s.n}"><span class="no"><span>${s.n}</span></span><span class="nm"><b>${esc(s.en)}</b><span>${(SURAH_DE[s.n-1]||s.m)===s.en?"":esc(SURAH_DE[s.n-1]||s.m)}</span></span><span class="rt"><span class="ar">${esc(arName(s.ar))}</span></span></button>`).join("")
     :`<p class="empty">Keine Sure gefunden.</p>`);
   const box=$("resume");let h="";
   const card=(lbl,p,kind)=>surahList[p.s-1]?`<button class="resume" data-kind="${kind}"><small>${lbl}</small><b>${esc(surahList[p.s-1].en)} <span>· Vers ${p.a}</span></b></button>`:"";
