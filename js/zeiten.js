@@ -66,7 +66,7 @@ function renderTimes(){
   renderArc(day,t,now,live);
   setText($("gregDate"),F_GREG.format(day));
   setText($("hijriDate"),hijriShort(day));
-  renderDays();renderQuranRow();placeNeedle();
+  renderDays();renderQuranRow();qSync();
 }
 
 

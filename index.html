@@ -28,12 +28,10 @@
 <main class="view" id="v-times">
 
   <section class="hero" id="hero">
-    <button class="qgo" id="qGo" aria-label="Qibla-Kompass starten" aria-pressed="false"><svg class="qarrow" id="qGoArrow" aria-hidden="true"><use class="o" href="#sf-location-north"/><use class="f" href="#sf-location-north-fill"/></svg></button>
     <p class="eyebrow" id="heroLabel" hidden></p>
-    <div class="hn"><h1 id="curName">–</h1><p class="qbig" id="qBig" aria-hidden="true"></p></div>
+    <div class="hn"><h1 id="curName">–</h1></div>
     <div class="nl">
       <p class="next" id="nextLine">&nbsp;</p>
-      <button class="next qtext" id="qBtn" aria-pressed="false" aria-label="Qibla-Kompass beenden"><span id="qLbl">Qibla</span></button>
     </div>
     <button class="today" id="todayChip" hidden></button>
   </section>
@@ -60,6 +58,10 @@
       <span class="dline"><button class="locline" id="locBtn" aria-label="Standort aktualisieren"><span id="locName">Bremen</span></button> · <span id="gregDate"></span> · <span id="hijriDate"></span></span>
       <span class="lmsg" id="lMsg"><span id="lTxt"></span><button class="mgo" id="lPick">Stadt wählen</button></span>
       <span class="mline" id="mLine"><button class="mgo" id="mYes"></button><button class="mx" id="mNo" aria-label="Später"><svg aria-hidden="true"><use href="#sf-xmark"/></svg></button></span>
+    </div>
+    <div class="qfoot" id="qFoot">
+      <button class="qgo" id="qGo" aria-label="Qibla-Kompass starten" aria-pressed="false"><svg class="qarrow" id="qGoArrow" aria-hidden="true"><use class="o" href="#sf-location-north"/><use class="f" href="#sf-location-north-fill"/></svg></button>
+      <p class="qtx" id="qTx"></p>
     </div>
   </footer>
 </main>
