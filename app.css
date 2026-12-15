@@ -91,6 +91,9 @@ svg{flex:none}
 .prow .pn small{font-size:13px;font-weight:400;color:var(--fg-3);line-height:24px;padding-top:2px}
 .prow .pt-t{line-height:24px;font-weight:500;font-variant-numeric:tabular-nums}
 .prow .pt-t em{font-style:normal;font-size:13px;color:var(--fg-3);margin-right:6px;vertical-align:2px}
+/* Trennlinien über dem Himmel (obere Zeilen) etwas leiser, damit sie nicht heller wirken als die unteren */
+.prow:nth-child(-n+3):not(:last-child)::before{background:rgba(255,255,255,.02)}
+.prow:nth-child(4):not(:last-child)::before{background:rgba(255,255,255,.027)}
 .prow.cur{color:var(--fg)}
 .prow.past{color:#141414}
 .prow.up{color:#282828}
