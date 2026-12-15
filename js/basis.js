@@ -77,12 +77,11 @@ function setView(v){
 }
 $("quranBtn").addEventListener("click",()=>{history.pushState({v:"quran"},"");setView("quran")});
 $("homeBtn").addEventListener("click",()=>{if(history.state&&history.state.v==="quran")history.back();else setView("times")});
-// Beim Scrollen tritt der Himmel zurück: Licht und Sterne verblassen, leichte Parallaxe
-(()=>{const a=$("atmo");let tick=false,lastY=-1;
+// Der Himmel scrollt 1:1 mit dem Inhalt; nur der Streifen hinter Uhr und Notch dunkelt über die ersten 80 px stufenlos ab
+(()=>{let tick=false,lastY=-1;
   const upd=()=>{tick=false;if(view!=="times")return;const y=Math.max(0,window.scrollY);
-    // Ab 220 px ist die Parallaxe unsichtbar (Licht ganz weg): weiteres Scrollen braucht keine Schreibzugriffe mehr
-    if(y===lastY||(y>=220&&lastY>=220))return;lastY=y;
-    a.style.transition="none";a.style.setProperty("--sf",Math.max(0,1-y/220).toFixed(3));a.style.transform=y?`translateY(${(-y*.25).toFixed(1)}px)`:""};
+    if(y===lastY||(y>=80&&lastY>=80))return;lastY=y;
+    document.body.style.setProperty("--nb",Math.min(1,y/80).toFixed(3))};
   window.addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 })();
 window.addEventListener("popstate",e=>setView(e.state&&TABS.includes(e.state.v)?e.state.v:"times"));
