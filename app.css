@@ -73,8 +73,9 @@ svg{flex:none}
 .eyebrow{margin:0;font-size:15px;font-weight:500;color:var(--fg-3)}
 .hero h1{margin:0;font-family:var(--font-display);font-size:56px;line-height:1;font-weight:500;letter-spacing:-.035em;min-width:0}
 .top-l{display:flex;align-items:baseline;gap:10px;min-width:0}
-.next{margin:0;font-size:15px;color:var(--fg-3);font-variant-numeric:tabular-nums}
-.next b{color:var(--fg-2);font-weight:500}
+.next{margin:0;font-size:17px;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.next b{color:#c7c7cc;font-weight:500}
+.next b i{font-style:normal;font-size:13px;font-weight:400;color:var(--fg-3)}
 /* Besonderer Tag: reine Textzeile unter der Kapsel, kein Chip */
 .today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#c7c7cc;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
 .today:active{transform:none;opacity:.6}
