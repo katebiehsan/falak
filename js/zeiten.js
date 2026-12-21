@@ -76,7 +76,7 @@ const ARC=PRAYERS.map(p=>p[0]);
 // Sterne nur ab Isha (Nacht), im oberen Drittel, sehr dezent, nach unten ausgeblendet; fest verteilt, damit nichts springt
 (()=>{let x=11,o="";const rnd=()=>(x=(x*16807)%2147483647)/2147483647;
   for(let i=0;i<26;i++){const r=rnd(),sz=r<.1?1.5:1;
-    o+=`<i style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*92).toFixed(2)}%;width:${sz}px;height:${sz}px;opacity:${(.22+rnd()*.38).toFixed(2)}"></i>`}
+    o+=`<i style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*92).toFixed(2)}%;width:${sz}px;height:${sz}px;opacity:${(.14+rnd()*.24).toFixed(2)}"></i>`}
   $("nightSky").innerHTML=o})();
 // Himmel je Zeit: Fajr Dämmerung, Shuruq Sonnenaufgang, Dhuhr Mittag, Asr Nachmittag, Maghrib Abendrot, Isha Nacht
 const SKY=["fajr","shuruq","dhuhr","asr","maghrib","isha"];let curPh="";

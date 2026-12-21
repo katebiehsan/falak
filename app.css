@@ -145,7 +145,7 @@ body.on-times .atmo{opacity:1}
 .glow.g-fajr{background:linear-gradient(rgba(84,76,190,.34),rgba(84,76,190,.44) 25%,rgba(84,76,190,.22) 68%,rgba(84,76,190,0))}
 .g-isha{--h:42,58,140}
 body.ph-fajr .g-fajr,body.ph-shuruq .g-shuruq,body.ph-dhuhr .g-dhuhr,body.ph-asr .g-asr,body.ph-maghrib .g-maghrib,body.ph-isha .g-isha{opacity:1}
-.nightsky{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease}
+.nightsky{position:absolute;top:0;left:0;right:0;z-index:1;height:calc(33vh + env(safe-area-inset-top,0px));-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);opacity:0;transition:opacity 1200ms ease}
 .nightsky i{position:absolute;border-radius:50%;background:#fff}
 body.ph-isha .nightsky{opacity:1}
 /* ---------- Gebet anpassen ---------- */
@@ -310,6 +310,8 @@ body.ph-isha .nightsky{opacity:1}
 .verse.open::after,.verse:has(+ .open)::after{opacity:0;transition-duration:0ms}
 .verse .ar{font-family:var(--font-quran);font-size:var(--ar-size);line-height:2.1;direction:rtl;text-align:right}
 .verse .end{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;margin-inline-start:.15em;vertical-align:middle;border:1px solid var(--fg-4);border-radius:999px;font-family:var(--font);font-size:max(13px,calc(var(--ar-size) * .48));line-height:1;color:var(--fg-2)}
+/* Lesen: etwas weicheres Weiß, strengt weniger an */
+.verse .ar,.verse .de{color:#e8e8ea}
 .verse .tr{font-size:15px;color:var(--fg-2);font-style:italic;line-height:1.55}
 .verse .de,.verse .en{font-size:17px;line-height:1.62}
 .verse .en{color:var(--fg-2)}
