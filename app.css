@@ -123,6 +123,8 @@ body.on-times .atmo{opacity:1}
 /* Lichtfläche bleibt komplett im sichtbaren Bereich (kein Weichzeichner, keine Ränder über den Bildschirm hinaus),
    damit sie auch in der Homescreen-App ab oben sichtbar ist */
 /* Ganzer Himmel: ein Verlauf je Tageszeit, reicht bis unter die Gebetsliste und läuft in Graphit aus */
+/* Oben exakt die Farbe der Notch-Leiste (--tint), erst darunter in den Himmel übergehen: sonst entsteht eine harte Kante */
+.atmo::after{content:"";position:absolute;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 130px);background:linear-gradient(var(--tint) env(safe-area-inset-top,0px),transparent)}
 .glow{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease;background:linear-gradient(rgba(var(--h),.3),rgba(var(--h),.42) 25%,rgba(var(--h),.22) 68%,rgba(var(--h),0))}
 /* Zentrum unterhalb der Statusleiste, damit der hellste Teil in der Homescreen-App sichtbar ist */
 .g-fajr{--h:72,66,150}
