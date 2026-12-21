@@ -34,7 +34,7 @@ const metaTheme=document.querySelector('meta[name="theme-color"]');
 function updTint(){
   if(standalone||!metaTheme)return;
   const on=view==="times"&&!document.body.classList.contains("scrolled");
-  const c=on&&getComputedStyle(document.body).getPropertyValue("--tint").trim()||"#000000";
+  const c=on&&getComputedStyle(document.body).getPropertyValue("--tint").trim()||"#141416";
   if(metaTheme.content!==c)metaTheme.content=c;
   document.documentElement.style.setProperty("--top",c);
 }

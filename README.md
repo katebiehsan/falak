@@ -1,6 +1,6 @@
 # Sama
 
-Gebetszeiten, Qibla-Kompass und Quran als Web-App für den iPhone-Homescreen. OLED-Schwarz, SF Pro, ein Akzent in Grün.
+Gebetszeiten, Qibla-Kompass und Quran als Web-App für den iPhone-Homescreen. Graphit, SF Pro, ein Akzent in Grün.
 
 ## Funktionen
 
@@ -53,4 +53,4 @@ Neue Dateien auch in `sw.js` (Liste `SHELL`) eintragen und dort die Cache-Versio
 - Quran-Texte: [alquran.cloud](https://alquran.cloud)
 - Hadithe: [hadith-api](https://github.com/fawazahmed0/hadith-api)
 - Schriften: Amiri und Amiri Quran, lokal eingebunden (SIL Open Font License, `fonts/OFL-Amiri.txt`)
-- App-Icon: wird nach dem Namenswechsel neu gestaltet
+- App-Icon: der Buchstabe „س“ aus „سماء“ (Sama, der Himmel), gesetzt in Aref Ruqaa (SIL Open Font License)
