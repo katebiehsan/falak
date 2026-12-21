@@ -1,4 +1,4 @@
-// Falak – Quran: Suren, Leser, Markierungen, Anzeige, Sicherung
+// Sama – Quran: Suren, Leser, Markierungen, Anzeige, Sicherung
 "use strict";
 
 /* ================= Quran ================= */
@@ -189,16 +189,16 @@ $("marksBack").addEventListener("click",()=>{showPane("q-index");window.scrollTo
 /* ================= Sicherung ================= */
 $("storeHint").textContent=standalone?"Markierungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie beim Gerätewechsel.":"Tipp: Als App auf dem Homescreen bleiben Markierungen zuverlässiger gespeichert als in Safari.";
 $("backupBtn").addEventListener("click",async()=>{
-  const data=JSON.stringify({app:"falak",v:1,date:new Date().toISOString(),marks,bookmark,resume,prefs,settings,loc,adj},null,1);
-  const name=`falak-sicherung-${new Date().toISOString().slice(0,10)}.json`;
+  const data=JSON.stringify({app:"sama",v:1,date:new Date().toISOString(),marks,bookmark,resume,prefs,settings,loc,adj},null,1);
+  const name=`sama-sicherung-${new Date().toISOString().slice(0,10)}.json`;
   const file=new File([data],name,{type:"application/json"});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Falak-Sicherung"});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Sama-Sicherung"});return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast("Sicherung gespeichert");
 });
 $("restoreIn").addEventListener("change",async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  try{const j=JSON.parse(await f.text());if(j.app!=="falak")throw 0;
+  try{const j=JSON.parse(await f.text());if((j.app!=="sama"&&j.app!=="falak"))throw 0;
     // Datei prüfen: nur gültige Verse („Sure:Vers“), bekannte Farben, Zahlen als Zahlen (die Werte landen später im HTML)
     const okM={};Object.entries(j.marks||{}).forEach(([k,m])=>{if(/^\d{1,3}:\d{1,3}$/.test(k)&&m&&["yellow","green","blue","pink"].includes(m.c))okM[k]={c:m.c,t:String(m.t||"").slice(0,160)}});
     const okP=p=>p&&Number.isInteger(+p.s)&&Number.isInteger(+p.a)&&+p.s>=1&&+p.s<=114&&+p.a>=1?{s:+p.s,a:+p.a}:null;
@@ -216,6 +216,6 @@ $("restoreIn").addEventListener("change",async e=>{
       loc={name:L.name.slice(0,80),lat:+(+L.lat).toFixed(4),lon:+(+L.lon).toFixed(4)};store.set("loc",loc);tCache.clear();updateQiblaTarget();more=true}
     if(more)renderTimes();
     updateMarksCount();renderMarks();toast(`${Object.keys(okM).length} Markierungen${more?" und Einstellungen":""} geladen`);
-  }catch(err){toast("Diese Datei ist keine Falak-Sicherung")}
+  }catch(err){toast("Diese Datei ist keine Sama-Sicherung")}
   e.target.value="";
 });

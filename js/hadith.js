@@ -1,4 +1,4 @@
-// Falak – Hadith des Tages
+// Sama – Hadith des Tages
 "use strict";
 
 /* ================= Hadith des Tages ================= */

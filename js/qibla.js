@@ -1,4 +1,4 @@
-// Falak – Qibla-Kompass
+// Sama – Qibla-Kompass
 "use strict";
 
 /* ================= Qibla ================= */

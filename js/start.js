@@ -1,4 +1,4 @@
-// Falak – Start (muss als letzte Datei geladen werden)
+// Sama – Start (muss als letzte Datei geladen werden)
 "use strict";
 
 /* ================= Start ================= */

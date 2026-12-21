@@ -1,4 +1,4 @@
-// Falak – Dhikr (Tasbih nach dem Gebet)
+// Sama – Dhikr (Tasbih nach dem Gebet)
 "use strict";
 
 /* ================= Dhikr ================= */
