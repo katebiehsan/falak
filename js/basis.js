@@ -1,4 +1,4 @@
-// Falak – Grundlagen: Hilfsfunktionen, Speicher, Toast, Bewegung, Ansichten, Sheets
+// Sama – Grundlagen: Hilfsfunktionen, Speicher, Toast, Bewegung, Ansichten, Sheets
 // Alle Dateien unter js/ teilen sich einen gemeinsamen Gültigkeitsbereich (klassische Skripte, Reihenfolge in index.html).
 "use strict";
 

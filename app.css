@@ -1,7 +1,7 @@
 /* Arabische Schriften lokal (SIL Open Font License, siehe fonts/OFL-Amiri.txt): kein Warten auf Google Fonts, auch offline */
 @font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-/* Falak – OLED-Schwarz, SF Pro (wie Karteikarten und Kalorientracker), ruhige Grautöne. Ein Akzent: Grün für „jetzt“. Flache Bedienelemente ohne Glas. */
+/* Sama – OLED-Schwarz, SF Pro (wie Karteikarten und Kalorientracker), ruhige Grautöne. Ein Akzent: Grün für „jetzt“. Flache Bedienelemente ohne Glas. */
 :root{
   --bg:#000;--raise:#0b0b0d;
   /* Apple (dunkel): Flächen, gedrückte Flächen und Rahmen für Sheets, runde Knöpfe, Hinweise */
@@ -17,7 +17,7 @@
   --font-quran:"Amiri Quran","KFGQPC Uthmanic Script HAFS","Geeza Pro",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   --ar-size:24px;
-  /* Glas-Rezept (gleich in Second Brain, Falak, Quicknote): dunkles Glas, Kante nur oben, Abdunklung dahinter */
+  /* Glas-Rezept (gleich in Second Brain, Sama, Quicknote): dunkles Glas, Kante nur oben, Abdunklung dahinter */
   --sep:rgba(38,38,38,.6);--sep-w:.5px;
   --glass:rgba(28,28,30,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
   color-scheme:dark;
@@ -31,7 +31,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:calc(env(safe-area-
 body:not(.scrolled)::before{opacity:0}
 /* Startseite: Streifen dunkelt mit dem Himmel gleichmäßig ab, statt bei 4 px schlagartig schwarz zu werden */
 /* Startseite: statt schwarzem Band ein weicher Weichzeichner unter der Statusleiste (Himmel scheint durch, nur durchlaufender Text wird unscharf) */
-body.on-times::before{opacity:var(--nb,0);transition:none;height:calc(env(safe-area-inset-top,0px) + 28px);background:rgba(0,0,0,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+body.on-times::before{will-change:opacity;opacity:var(--nb,0);transition:none;height:calc(env(safe-area-inset-top,0px) + 28px);background:rgba(0,0,0,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease,opacity 160ms ease}
 button:active{transform:scale(.97)}
@@ -100,13 +100,20 @@ svg{flex:none}
 .prow:nth-child(3):not(:last-child)::before{background:rgba(255,255,255,.02)}
 .prow:nth-child(4):not(:last-child)::before{background:rgba(255,255,255,.027)}
 .prow.cur{color:var(--fg)}
-.prow.past{color:rgba(255,255,255,.09)}
+.prow.past{color:rgba(255,255,255,.10)}
 .prow.up{color:rgba(255,255,255,.17)}
 /* nächstes Gebet (auf das der Countdown zielt) etwas heller als die übrigen kommenden */
 .prow.nx{color:rgba(235,235,245,.38)}
 /* gedrückt oder ausgewählt: volle Helligkeit statt grauer Box (Zeilen sind schon bei 20/40, Dimmen wäre unsichtbar) */
 .prow:active,.prow.sel{color:var(--fg)}
-.prow:active{transform:none;transition-duration:0ms}
+.prow:active{transform:none;transition:color 1ms linear 110ms}
+/* Beim Wischen soll keine Zeile aufleuchten */
+.swiping .prow:not(.cur):not(.sel):active{transition:none}
+.swiping .prow.past:not(.sel):active{color:rgba(255,255,255,.10)}
+.swiping .prow.up:not(.sel):active{color:rgba(255,255,255,.17)}
+.swiping .prow.nx:not(.sel):active{color:rgba(235,235,245,.38)}
+.swiping .prow:not(.cur):not(.past):not(.up):not(.nx):not(.sel):active{color:inherit}
+#v-times{touch-action:pan-y}
 /* Himmel im oberen Drittel: weich verwischtes Licht je nach Tageszeit, nachts Sterne. Läuft mit der Seite mit.
    Er startet oben in --tint (nahtlos zur Notch-Leiste), das Licht blendet darunter weich ein. Gilt für Safari und Homescreen-App gleich:
    in der App liegt der Himmel unter der Statusleiste, daher dort volle --tint und Verlauf/Licht erst ab der Statusleiste. */
@@ -176,10 +183,10 @@ body.ph-isha .nightsky{opacity:1}
 .qfoot.on .qtx{opacity:1}
 .qfoot.ok .qtx{color:#fff}
 .nl{display:grid;justify-items:start;margin-top:4px}
-.nl>*{grid-area:1/1;margin:0;transition:opacity 180ms ease,filter 180ms ease,transform 220ms var(--ease-out)}
+.nl>*{grid-area:1/1;margin:0;transition:opacity 180ms ease,transform 220ms var(--ease-out)}
 #nextLine{pointer-events:none}
 .hn{display:grid}
-.hn>*{grid-area:1/1;transition:opacity 180ms ease,filter 180ms ease,transform 220ms var(--ease-out)}
+.hn>*{grid-area:1/1;transition:opacity 180ms ease,transform 220ms var(--ease-out)}
 /* Fußzeile: Quran, darunter Ort · Datum; der Ort ist antippbar (GPS). Woanders: „Du bist in Hamburg · Aktualisieren“ ersetzt die Zeile */
 .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;border-top:1px solid rgba(255,255,255,.11);border-bottom:1px solid rgba(255,255,255,.11)}
 .qrow:active{transform:none;opacity:.4;transition-duration:0ms}
@@ -306,7 +313,7 @@ body.ph-isha .nightsky{opacity:1}
 .scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity 200ms ease,visibility 0s}
 /* Sheets sind Glas (Rezept aus Second Brain, Tokens --glass in :root) mit Abdunklung dahinter. Flache Option: <html class="sheets-flat"> setzen (index.html), dann Apples #1c1c1e ohne Unschärfe. */
 /* Ziehen: Seite dahinter bleibt stehen (kein Scrollen, keine Safari-Leiste), nur die Liste im Sheet scrollt (touch-action) */
-.sheet{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:21;max-width:520px;margin:0 auto;max-height:82vh;max-height:82dvh;display:flex;flex-direction:column;gap:14px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-radius:30px;box-shadow:var(--glass-shadow);padding:8px 20px 20px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform 240ms var(--ease-out),visibility 0s linear 240ms;touch-action:none}
+.sheet{will-change:transform;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:21;max-width:520px;margin:0 auto;max-height:82vh;max-height:82dvh;display:flex;flex-direction:column;gap:14px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-radius:30px;box-shadow:var(--glass-shadow);padding:8px 20px 20px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform 240ms var(--ease-out),visibility 0s linear 240ms;touch-action:none}
 .sheets-flat .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--edge);box-shadow:none}
 .sheet.open{transform:none;visibility:visible;transition:transform 340ms var(--ease-drawer),visibility 0s}
 .sheetlist{touch-action:pan-y;overflow-y:auto;min-height:0;flex:1;margin:0 -8px;padding:0 8px;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}

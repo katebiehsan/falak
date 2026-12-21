@@ -1,4 +1,4 @@
-// Falak – Startseite: Hijri, Gebetszeiten, Gebetsliste, andere Tage, islamische Tage, Minuten-Anpassung, Ort
+// Sama – Startseite: Hijri, Gebetszeiten, Gebetsliste, andere Tage, islamische Tage, Minuten-Anpassung, Ort
 "use strict";
 
 /* ================= Hijri ================= */
@@ -100,17 +100,27 @@ $("pts").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b
 
 /* ================= Andere Tage ================= */
 // Über Startseite und Gebetszeiten nach links wischen = nächster Tag, nach rechts = vorheriger Tag (wie Kalender und Wetter).
-// Abseits von heute erscheint „Heute“ in der Kapsel. Nach längerer Pause öffnet Falak wieder mit heute.
+// Abseits von heute erscheint „Heute“ in der Kapsel. Nach längerer Pause öffnet Sama wieder mit heute.
+const DAY_PARTS=["heroLabel","curName","nextLine","todayChip","pts"];
 function goDay(o){const dir=Math.sign(o-dayOffset);if(!dir)return;if(qActive)stopQibla();dayOffset=o;renderTimes();
-  ["curName","nextLine","pts"].forEach(id=>slideIn($(id),dir,10,180))}
+  DAY_PARTS.forEach(id=>slideIn($(id),dir,36,240))}
 // „Heute ›“ steht neben „Vorschau“ bzw. „Rückblick“; die Kapsel bleibt beim Wischen unverändert
 $("heroLabel").addEventListener("click",e=>{if(e.target.closest("#heroToday"))goDay(0)});
-(()=>{let x0=null,y0=0,t0=0;const v=$("v-times");
-  v.addEventListener("touchstart",e=>{if(e.touches.length!==1||view!=="times"||openSheetEl){x0=null;return}
+(()=>{let x0=null,y0=0,t0=0,drag=false,shift=0;const v=$("v-times");
+  // Der Inhalt folgt dem Finger (gedämpft), damit man die Richtung sieht
+  const move=x=>{shift=x;DAY_PARTS.forEach(id=>{const s=$(id).style;s.transition="none";s.transform=x?`translateX(${x}px)`:""})};
+  const release=()=>{const from=shift;v.classList.remove("swiping");DAY_PARTS.forEach(id=>{const s=$(id).style;s.transition="";s.transform=""});shift=0;return from};
+  const back=()=>{const from=release();if(from&&!reduceMotion.matches)DAY_PARTS.forEach(id=>$(id).animate([{transform:`translateX(${from}px)`},{transform:"none"}],{duration:200,easing:EASE}))};
+  v.addEventListener("touchstart",e=>{drag=false;if(e.touches.length!==1||view!=="times"||openSheetEl){x0=null;return}
     const t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24){x0=null;return} // Bildschirmrand gehört iOS (Zurück-Geste)
     x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+  v.addEventListener("touchmove",e=>{if(x0==null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(!drag){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){x0=null;return}
+      if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.6)return;drag=true;v.classList.add("swiping")}
+    if(!reduceMotion.matches)move(Math.max(-48,Math.min(48,dx*.35)))},{passive:true});
   v.addEventListener("touchend",e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700)goDay(dayOffset+(dx<0?1:-1))},{passive:true});
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700){release();goDay(dayOffset+(dx<0?1:-1))}else back()},{passive:true});
+  v.addEventListener("touchcancel",()=>{x0=null;back()},{passive:true});
 })();
 let hiddenAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}
@@ -217,7 +227,7 @@ const icsEsc=t=>String(t).replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1");
 $("icsBtn").addEventListener("click",()=>{
   const pad=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
   const stamp=icsUTC(new Date());
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Falak//Islamische Tage//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Islamische Tage"];
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sama//Islamische Tage//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Islamische Tage"];
   events().forEach(e=>{const end=new Date(e.end);end.setDate(end.getDate()+1);
     lines.push("BEGIN:VEVENT",`UID:${e.k}-${e.h.y}-${e.h.m}@falak`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ymd(e.start)}`,`DTEND;VALUE=DATE:${ymd(end)}`,
       `SUMMARY:${icsEsc(e.title)}`,`DESCRIPTION:${icsEsc(e.note)}`,"TRANSP:TRANSPARENT",
@@ -252,7 +262,7 @@ const icsUTC=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
 $("adjCal").addEventListener("click",()=>{
   const k=adjKey;if(!k)return;
   const stamp=icsUTC(new Date()),pad=n=>String(n).padStart(2,"0");
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Falak//Gebetszeiten//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:Falak · ${LABEL[k]}`];
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sama//Gebetszeiten//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:Sama · ${LABEL[k]}`];
   for(let i=0;i<30;i++){
     const day=dayStart(i),t=times(day)[k],name=k==="dhuhr"&&day.getDay()===5?"Jumu'a":LABEL[k];
     const end=new Date(t.getTime()+15*6e4),id=`${day.getFullYear()}${pad(day.getMonth()+1)}${pad(day.getDate())}`;
@@ -261,7 +271,7 @@ $("adjCal").addEventListener("click",()=>{
       "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc("Zeit für "+name)}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT");
   }
   lines.push("END:VCALENDAR");
-  download(`falak-${k}.ics`,lines.join("\r\n"),"text/calendar");
+  download(`sama-${k}.ics`,lines.join("\r\n"),"text/calendar");
   toast("Kalenderdatei erstellt");
 });
 
@@ -295,7 +305,7 @@ $("locQ").addEventListener("input",()=>{
 $("cities").addEventListener("click",e=>{const b=e.target.closest(".city");if(!b)return;const r=sRes[+b.dataset.i];if(r)setLoc({name:r.name,lat:r.lat,lon:r.lon})});
 function setLoc(l){loc=l;store.set("loc",l);tCache.clear();moveNew=null;$("frow").classList.remove("moved");closeSheet();renderTimes();updateQiblaTarget();toast(`Ort: ${l.name}`)}
 /* Standort: Ein Tipp auf den Ortsnamen fragt das GPS einmal ab. Der letzte Ort bleibt gespeichert und ändert sich nur, wenn du ihn aktualisierst.
-   Ist der Standortzugriff schon erlaubt, schaut Falak beim Öffnen leise nach und fragt nur, ob du den Ort aktualisieren willst. */
+   Ist der Standortzugriff schon erlaubt, schaut Sama beim Öffnen leise nach und fragt nur, ob du den Ort aktualisieren willst. */
 let gpsBusy=false;
 const geoNow=o=>new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,o));
 // Ortsname ist nur Beschriftung: nach 6 Sekunden ohne Antwort bleibt es bei „Aktueller Standort“
@@ -314,7 +324,7 @@ async function gpsUpdate(say){
     const lat=+p.coords.latitude.toFixed(4),lon=+p.coords.longitude.toFixed(4);
     setLoc({name:await geoName(lat,lon),lat,lon});return true;
   }catch(err){
-    say(err.code===1?"Standort nicht erlaubt. Prüfe in den iPhone-Einstellungen unter Datenschutz › Ortungsdienste den Eintrag „Falak“ bzw. „Safari-Websites“.":"Standort nicht gefunden. Versuch es draußen noch einmal oder wähle eine Stadt.",true);return false;
+    say(err.code===1?"Standort nicht erlaubt. Prüfe in den iPhone-Einstellungen unter Datenschutz › Ortungsdienste den Eintrag „Sama“ bzw. „Safari-Websites“.":"Standort nicht gefunden. Versuch es draußen noch einmal oder wähle eine Stadt.",true);return false;
   }finally{gpsBusy=false}
 }
 // Tipp auf den Ortsnamen: sofort aktualisieren. Klappt das GPS nicht, erscheint unten kurz eine Zeile mit dem Grund
