@@ -53,7 +53,7 @@ function renderTimes(){
   if(live){
     $("heroLabel").hidden=true;
     setText($("curName"),LABEL[cur.k]);
-    setHTML($("nextLine"),`${LABEL[next.k]} in <b>${fLeft(next.t-now)}</b>`);
+    setHTML($("nextLine"),`${LABEL[next.k]} in <b>${fLeft(next.t-now).replace(/(Std\.|Min\.)/g,"<i>$1</i>")}</b>`);
     const rem=next.t-now;clearTimeout(tickT);
     tickT=setTimeout(()=>{if(view==="times"&&!document.hidden)renderTimes()},Math.max(300,Math.min(rem%6e4||6e4,rem)+60));
   }else{
