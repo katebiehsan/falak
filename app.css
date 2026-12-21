@@ -130,6 +130,9 @@ body.on-times .atmo{opacity:1}
 .g-dhuhr{--h:95,140,200}
 .g-asr{--h:190,160,100}
 .g-maghrib{--h:180,105,100}
+/* Fajr und Maghrib haben zwei Farben */
+.glow.g-maghrib{background:linear-gradient(95deg,rgba(86,98,214,.46) 8%,rgba(255,126,58,.44) 92%);-webkit-mask-image:linear-gradient(#000 25%,rgba(0,0,0,.55) 68%,transparent);mask-image:linear-gradient(#000 25%,rgba(0,0,0,.55) 68%,transparent)}
+.glow.g-fajr{background:radial-gradient(110% 38% at 8% 28%,rgba(232,128,160,.34),transparent 72%),linear-gradient(rgba(84,76,190,.34),rgba(84,76,190,.44) 25%,rgba(84,76,190,.22) 68%,rgba(84,76,190,0))}
 .g-isha{--h:42,58,140}
 body.ph-fajr .g-fajr,body.ph-shuruq .g-shuruq,body.ph-dhuhr .g-dhuhr,body.ph-asr .g-asr,body.ph-maghrib .g-maghrib,body.ph-isha .g-isha{opacity:1}
 .nightsky{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease}
@@ -416,7 +419,7 @@ body.ph-fajr{--tint:#24223c}
 body.ph-shuruq{--tint:#46352a}
 body.ph-dhuhr{--tint:#2a384b}
 body.ph-asr{--tint:#473e2d}
-body.ph-maghrib{--tint:#442e2d}
+body.ph-maghrib{--tint:#4f3a42}
 body.ph-isha{--tint:#1b1f39}
 html.browser{background-color:var(--top,#141416);background-image:linear-gradient(var(--top,#141416),#141416 72px)}
 body.browser{background:transparent}
