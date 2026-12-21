@@ -122,6 +122,8 @@ $("heroLabel").addEventListener("click",e=>{if(e.target.closest("#heroToday"))go
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700){release();goDay(dayOffset+(dx<0?1:-1))}else back()},{passive:true});
   v.addEventListener("touchcancel",()=>{x0=null;back()},{passive:true});
 })();
+// Der Himmel endet kurz unter der Gebetsliste, egal wie hoch der Kopf gerade ist
+if(window.ResizeObserver)new ResizeObserver(()=>{const r=$("pts").getBoundingClientRect();if(r.height)$("atmo").style.setProperty("--sky",Math.round(r.bottom+scrollY+70)+"px")}).observe($("v-times"));
 let hiddenAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}
   if(dayOffset!==0&&Date.now()-hiddenAt>5*6e4){dayOffset=0;renderTimes()}});

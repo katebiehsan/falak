@@ -118,18 +118,19 @@ svg{flex:none}
 /* Himmel im oberen Drittel: weich verwischtes Licht je nach Tageszeit, nachts Sterne. Läuft mit der Seite mit.
    Er startet oben in --tint (nahtlos zur Notch-Leiste), das Licht blendet darunter weich ein. Gilt für Safari und Homescreen-App gleich:
    in der App liegt der Himmel unter der Statusleiste, daher dort volle --tint und Verlauf/Licht erst ab der Statusleiste. */
-.atmo{position:absolute;top:0;left:0;right:0;height:calc(48vh + env(safe-area-inset-top,0px));z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 600ms ease;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);background:linear-gradient(var(--tint) env(safe-area-inset-top,0px),transparent calc(env(safe-area-inset-top,0px) + 26.4vh))}
+.atmo{position:absolute;top:0;left:0;right:0;height:var(--sky,calc(640px + env(safe-area-inset-top,0px)));z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 600ms ease}
 body.on-times .atmo{opacity:1}
 /* Lichtfläche bleibt komplett im sichtbaren Bereich (kein Weichzeichner, keine Ränder über den Bildschirm hinaus),
    damit sie auch in der Homescreen-App ab oben sichtbar ist */
-.glow{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease;-webkit-mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px));mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + 90px))}
+/* Ganzer Himmel: ein Verlauf je Tageszeit, reicht bis unter die Gebetsliste und läuft in Graphit aus */
+.glow{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease;background:linear-gradient(rgba(var(--h),.3),rgba(var(--h),.42) 25%,rgba(var(--h),.22) 68%,rgba(var(--h),0))}
 /* Zentrum unterhalb der Statusleiste, damit der hellste Teil in der Homescreen-App sichtbar ist */
-.g-fajr{background:radial-gradient(130% 90% at 40% calc(env(safe-area-inset-top,0px) + 0px),rgba(84,76,190,.56),rgba(84,76,190,.17) 45%,transparent 80%),radial-gradient(100% 55% at 22% calc(env(safe-area-inset-top,0px) + 120px),rgba(232,128,160,.27),transparent 70%)}
-.g-shuruq{background:radial-gradient(120% 85% at 60% calc(env(safe-area-inset-top,0px) + 0px),rgba(255,176,104,.39),rgba(255,176,104,.11) 45%,transparent 78%)}
-.g-dhuhr{background:radial-gradient(120% 85% at 55% calc(env(safe-area-inset-top,0px) + 0px),rgba(96,162,255,.44),rgba(96,162,255,.14) 45%,transparent 78%)}
-.g-asr{background:radial-gradient(120% 85% at 65% calc(env(safe-area-inset-top,0px) + 0px),rgba(238,200,116,.38),rgba(170,185,215,.12) 50%,transparent 80%)}
-.g-maghrib{background:radial-gradient(85% 75% at 75% calc(env(safe-area-inset-top,0px) + 40px),rgba(255,126,58,.5),rgba(255,126,58,.15) 45%,transparent 78%),radial-gradient(90% 75% at 20% calc(env(safe-area-inset-top,0px) + 30px),rgba(86,98,214,.46),rgba(86,98,214,.14) 45%,transparent 78%)}
-.g-isha{background:radial-gradient(120% 85% at 40% calc(env(safe-area-inset-top,0px) + 40px),rgba(40,60,156,.66),rgba(40,60,156,.2) 45%,transparent 78%)}
+.g-fajr{--h:72,66,150}
+.g-shuruq{--h:185,130,90}
+.g-dhuhr{--h:95,140,200}
+.g-asr{--h:190,160,100}
+.g-maghrib{--h:180,105,100}
+.g-isha{--h:42,58,140}
 body.ph-fajr .g-fajr,body.ph-shuruq .g-shuruq,body.ph-dhuhr .g-dhuhr,body.ph-asr .g-asr,body.ph-maghrib .g-maghrib,body.ph-isha .g-isha{opacity:1}
 .nightsky{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease}
 .nightsky i{position:absolute;border-radius:50%;background:#fff}
@@ -411,12 +412,12 @@ body.ph-isha .nightsky{opacity:1}
 /* Safari 26 nimmt für den Bereich um Notch und Uhrzeit die Hintergrundfarbe der Seite (theme-color gilt dort nur noch für Homescreen-Apps).
    Daher bekommt html als Hintergrundfarbe die Himmelsfarbe (--top, gesetzt von updTint); sichtbar bleibt sie nur oben, darunter Graphit.
    Farben = gemessener Durchschnitt der obersten Himmelszeile je Tageszeit; der Himmel läuft oben weich in diese Farbe. */
-body.ph-fajr{--tint:#17162e}
-body.ph-shuruq{--tint:#2a2119}
-body.ph-dhuhr{--tint:#212c3a}
-body.ph-asr{--tint:#2a2924}
-body.ph-maghrib{--tint:#37282a}
-body.ph-isha{--tint:#0d1228}
+body.ph-fajr{--tint:#24223c}
+body.ph-shuruq{--tint:#46352a}
+body.ph-dhuhr{--tint:#2a384b}
+body.ph-asr{--tint:#473e2d}
+body.ph-maghrib{--tint:#442e2d}
+body.ph-isha{--tint:#1b1f39}
 html.browser{background-color:var(--top,#141416);background-image:linear-gradient(var(--top,#141416),#141416 72px)}
 body.browser{background:transparent}
 /* Der schwarze Streifen unter der Statusleiste ist nur für die Homescreen-App; in Safari würde er den Bereich oben schwarz färben */
