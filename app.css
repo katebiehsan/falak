@@ -6,7 +6,7 @@
   --bg:#141416;--raise:#1a1a1d;
   /* Apple (dunkel): Flächen, gedrückte Flächen und Rahmen für Sheets, runde Knöpfe, Hinweise */
   --surface:#1c1c1e;--raised:#2c2c2e;--edge:#38383a;
-  --fg:#f5f5f7;--fg-2:#a1a1a8;--fg-3:#7a7a80;--fg-4:#3a3a3f;
+  --fg:#eeeeee;--fg-2:#a1a1a8;--fg-3:#7a7a80;--fg-4:#3a3a3f;
   --line:rgba(255,255,255,.07);
   --accent:#4CC38A;--accent-soft:rgba(76,195,138,.10);
   --hl-yellow:rgba(230,195,92,.13);--hl-green:rgba(76,195,138,.12);--hl-blue:rgba(106,168,240,.13);--hl-pink:rgba(229,138,184,.12);
@@ -190,15 +190,15 @@ body.ph-isha .nightsky{opacity:1}
 .qfoot[hidden]{display:none}
 .qgo{display:grid;place-items:center;width:44px;height:44px;color:var(--fg-3);transition:color 160ms ease,opacity 160ms ease}
 .qgo:active{transform:none;opacity:.4;transition-duration:0ms}
-.qfoot.on .qgo{color:#e5e5ea}
-.qfoot.ok .qgo{color:#fff}
+.qfoot.on .qgo{color:var(--fg)}
+.qfoot.ok .qgo{color:var(--fg)}
 .qarrow{width:22px;height:22px;transition:transform 120ms linear}
 /* wie die Tableiste in Yún: Umriss, gefüllt sobald die Qibla getroffen ist */
 .qarrow .f{opacity:var(--qf,0);transition:opacity 90ms linear}
 .qarrow .o{opacity:calc(1 - var(--qf,0));transition:opacity 90ms linear}
 .qtx{margin:-4px 0 0;min-height:18px;font-size:13px;color:var(--fg-2);font-variant-numeric:tabular-nums;opacity:0;transition:opacity 180ms ease,color 160ms ease}
 .qfoot.on .qtx{opacity:1}
-.qfoot.ok .qtx{color:#fff}
+.qfoot.ok .qtx{color:var(--fg)}
 .nl{display:grid;justify-items:start;margin-top:4px}
 .nl>*{grid-area:1/1;margin:0;transition:opacity 180ms ease,transform 220ms var(--ease-out)}
 #nextLine{pointer-events:none}
@@ -242,7 +242,7 @@ body.ph-isha .nightsky{opacity:1}
 .search{display:flex;align-items:center;gap:8px;height:44px;padding:0;border-bottom:1px solid var(--fg-4);color:var(--fg-3);margin-top:-6px;animation:searchIn 200ms var(--ease-out)}
 @keyframes searchIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .search-x{font-size:15px;font-weight:500;color:var(--fg-2);padding:8px 0 8px 8px}
-.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:17px;color:var(--fg)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:17px;color:#efefef}
 .search input::-webkit-search-cancel-button{display:none}
 .search input::placeholder{color:var(--fg-3);opacity:1}
 .resumes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -313,7 +313,7 @@ body.ph-isha .nightsky{opacity:1}
 .verse .ar{font-family:var(--font-quran);font-size:var(--ar-size);line-height:2.1;direction:rtl;text-align:right}
 .verse .end{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;margin-inline-start:.15em;vertical-align:middle;border:1px solid var(--fg-4);border-radius:999px;font-family:var(--font);font-size:max(13px,calc(var(--ar-size) * .48));line-height:1;color:var(--fg-2)}
 /* Lesen: etwas weicheres Weiß, strengt weniger an */
-.verse .ar,.verse .de{color:#e8e8ea}
+.verse .ar,.verse .de{color:var(--fg)}
 .verse .tr{font-size:15px;color:var(--fg-2);font-style:italic;line-height:1.55}
 .verse .de,.verse .en{font-size:17px;line-height:1.62}
 .verse .en{color:var(--fg-2)}
@@ -344,7 +344,7 @@ body.ph-isha .nightsky{opacity:1}
 .sheets-flat .grab{background:rgba(255,255,255,.22)}
 .sheet h3{margin:0;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:-.02em}
 .sheet .list{background:rgba(255,255,255,.04)}
-.locq{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;background:var(--raised);border:1px solid var(--edge);color:var(--fg);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+.locq{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;background:var(--raised);border:1px solid var(--edge);color:#efefef;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
 .locq::placeholder{color:rgba(235,235,245,.3)}
 .locq:focus{outline:none;border-color:var(--fg-3)}
 .status{margin:-4px 0 0;font-size:13px;color:var(--fg-3);line-height:1.45}
