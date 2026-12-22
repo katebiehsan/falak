@@ -3,12 +3,12 @@
 @font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 /* Sama – Graphit (#191919), SF Pro (wie Karteikarten und Kalorientracker), ruhige Grautöne. Ein Akzent: Grün für „jetzt“. Flache Bedienelemente ohne Glas. */
 :root{
-  --bg:#191919;--raise:#202020;
+  --bg:#191919;--raise:#1f1f1f;
   /* Apple (dunkel): Flächen, gedrückte Flächen und Rahmen für Sheets, runde Knöpfe, Hinweise */
-  --surface:#202020;--raised:#2a2a2a;--edge:#363636;
-  --fg:#eeeeee;--fg-2:#9c9c9c;--fg-3:#818181;--fg-4:#3a3a3a;
-  --line:rgba(255,255,255,.07);
-  --accent:#4CC38A;--accent-soft:rgba(76,195,138,.10);
+  --surface:#1f1f1f;--raised:#3b3b3b;--edge:#222222;
+  --fg:#efefef;--fg-2:#9c9c9c;--fg-3:#828282;--fg-4:#3b3b3b;
+  --line:#222222;
+  --accent:#257de0;--accent-text:#84b9f3;--accent-soft:rgba(37,125,224,.10);
   --hl-yellow:rgba(230,195,92,.13);--hl-green:rgba(76,195,138,.12);--hl-blue:rgba(106,168,240,.13);--hl-pink:rgba(229,138,184,.12);
   --sw-yellow:#E6C35C;--sw-green:#4CC38A;--sw-blue:#6AA8F0;--sw-pink:#E58AB8;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
@@ -18,8 +18,8 @@
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   --ar-size:24px;
   /* Glas-Rezept (gleich in Second Brain, Sama, Quicknote): dunkles Glas, Kante nur oben, Abdunklung dahinter */
-  --sep:rgba(38,38,38,.6);--sep-w:.5px;
-  --glass:rgba(32,32,32,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
+  --sep:#222222;--sep-w:.5px;
+  --glass:rgba(48,48,48,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -74,12 +74,12 @@ svg{flex:none}
 .hero h1{margin:0;font-family:var(--font-display);font-size:56px;line-height:1;font-weight:500;letter-spacing:-.035em;min-width:0}
 .top-l{display:flex;align-items:baseline;gap:10px;min-width:0}
 .next{margin:0;font-size:17px;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.next b{color:#c8c8c8;font-weight:500}
+.next b{color:#efefef;font-weight:500}
 .next b i{font-style:normal;font-size:13px;font-weight:400;color:var(--fg-3)}
 /* Besonderer Tag: reine Textzeile unter der Kapsel, kein Chip */
-.today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#c8c8c8;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
+.today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#efefef;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
 .today:active{transform:none;opacity:.6}
-.today svg{width:16px;height:16px;flex:none;color:#c8c8c8}
+.today svg{width:16px;height:16px;flex:none;color:#efefef}
 /* Startseite ohne graue Kästen: „Demnächst“ nur mit Linien */
 .upcoming.list{background:none;padding:0;margin:0 -12px;border-radius:0}
 .upcoming.list .item{padding-left:12px;padding-right:12px}
@@ -170,7 +170,7 @@ body.ph-isha .nightsky{opacity:1}
 /* „Demnächst“: nur Titel und Abstand, das Datum steht in der Liste hinter dem Titel */
 .upcoming .ev>span{display:none}
 /* Kopfzeile antippbar: Unterstreichung nur unter dem Wort, beim Drücken hell */
-.tt{font-size:13px;font-weight:500;color:var(--fg-3);letter-spacing:.01em;padding:14px 0;text-decoration:underline;text-decoration-color:#363636;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 160ms ease}
+.tt{font-size:13px;font-weight:500;color:var(--fg-3);letter-spacing:.01em;padding:14px 0;text-decoration:underline;text-decoration-color:#3b3b3b;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 160ms ease}
 .tt:active{color:var(--fg);transition-duration:0ms}
 .ev{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ev b{font-size:17px;font-weight:500}
@@ -205,7 +205,7 @@ body.ph-isha .nightsky{opacity:1}
 .hn{display:grid}
 .hn>*{grid-area:1/1;transition:opacity 180ms ease,transform 220ms var(--ease-out)}
 /* Fußzeile: Quran, darunter Ort · Datum; der Ort ist antippbar (GPS). Woanders: „Du bist in Hamburg · Aktualisieren“ ersetzt die Zeile */
-.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;border-top:1px solid rgba(255,255,255,.11);border-bottom:1px solid rgba(255,255,255,.11)}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;border-top:1px solid #222222;border-bottom:1px solid #222222}
 .qrow:active{transform:none;opacity:.4;transition-duration:0ms}
 .qr-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .qr-t b{font-size:17px;font-weight:500;color:var(--fg)}
@@ -217,12 +217,12 @@ body.ph-isha .nightsky{opacity:1}
 .locline::after{content:"";position:absolute;inset:-12px -8px}
 .locline:active{transform:none;opacity:.4;transition-duration:0ms}
 .mline,.lmsg{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;opacity:0;pointer-events:none}
-#lTxt{color:#ff9ea1;white-space:pre}
+#lTxt{color:#f49090;white-space:pre}
 .dates.lerr .dline{opacity:0;pointer-events:none}
 .dates.lerr .lmsg{opacity:1;pointer-events:auto}
 .dates.moved .dline{opacity:0;pointer-events:none}
 .dates.moved .mline{opacity:1;pointer-events:auto}
-.mgo{position:relative;padding:0 8px 0 0;font:inherit;font-weight:500;color:var(--accent)}
+.mgo{position:relative;padding:0 8px 0 0;font:inherit;font-weight:500;color:var(--accent-text)}
 .mgo::after{content:"";position:absolute;inset:-12px 0}
 .mx{position:relative;display:grid;place-items:center;width:20px;height:18px;color:var(--fg-3)}
 .mx::after{content:"";position:absolute;inset:-12px -8px}
@@ -230,7 +230,7 @@ body.ph-isha .nightsky{opacity:1}
 .mgo:active,.mx:active{transform:none;opacity:.4;transition-duration:0ms}
 .dates{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:6px;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .dates .dline{text-align:center}
-.primary{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:14px;background:var(--fg);color:#000;font-weight:500;font-size:17px;width:100%}
+.primary{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:14px;background:var(--fg);color:#191919;font-weight:500;font-size:17px;width:100%}
 /* ---------- Quran ---------- */
 #q-index,#q-reader,#q-marks{display:flex;flex-direction:column;gap:16px}
 /* Suche: nur Lupe oben; antippen klappt eine schlichte Zeile mit Linie darunter auf */
@@ -344,16 +344,16 @@ body.ph-isha .nightsky{opacity:1}
 .sheets-flat .grab{background:rgba(255,255,255,.22)}
 .sheet h3{margin:0;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:-.02em}
 .sheet .list{background:rgba(255,255,255,.04)}
-.locq{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;background:var(--raised);border:1px solid var(--edge);color:#efefef;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+.locq{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--edge);color:#efefef;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
 .locq::placeholder{color:rgba(235,235,245,.3)}
 .locq:focus{outline:none;border-color:var(--fg-3)}
 .status{margin:-4px 0 0;font-size:13px;color:var(--fg-3);line-height:1.45}
-.status.err{color:#ff9ea1}
+.status.err{color:#f49090}
 .city{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;font-size:17px;text-align:left;border-radius:0}
 .city:not(:last-child)::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:var(--sep-w);background:var(--sep)}
 .city:active{transform:none}
 .city small{color:var(--fg-3);font-size:13px;font-variant-numeric:tabular-nums}
-.city.sel{color:var(--accent);font-weight:500}
+.city.sel{color:var(--accent-text);font-weight:500}
 .hint-s{margin:0;font-size:13px;color:var(--fg-3);line-height:1.45;text-wrap:pretty}
 .rows{display:flex;flex-direction:column;background:rgba(255,255,255,.05);border-radius:16px;padding:2px}
 .rowbtn{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;font-size:17px;text-align:left;border-radius:14px;cursor:pointer}
@@ -367,7 +367,7 @@ body.ph-isha .nightsky{opacity:1}
 .toggle i{flex:none;position:relative;width:51px;height:31px;border-radius:99px;background:rgba(255,255,255,.14);transition:background-color 200ms ease}
 .seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.06)}
 .seg button{flex:1;height:36px;min-width:52px;border-radius:8px;font-weight:500;font-size:15px;color:var(--fg-2)}
-.seg button.on{background:rgba(255,255,255,.14);color:var(--fg)}
+.seg button.on{background:#3b3b3b;color:var(--fg)}
 .toggles{display:flex;flex-direction:column}
 .toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:17px;cursor:pointer}
 .toggle:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--sep-w);background:var(--sep)}
@@ -392,7 +392,7 @@ body.ph-isha .nightsky{opacity:1}
   .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--edge)}
 }
 @media (prefers-contrast:more){
-  .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #6f6f6f;box-shadow:none}
+  .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #222222;box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){
   .qarrow,.qgo,.nl>*,.hn>*,.dgrid>*{transition:none}
