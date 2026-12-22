@@ -15,4 +15,12 @@ setTimeout(checkMoved,1500);
 setInterval(()=>{if(view==="times"&&!document.hidden)renderTimes()},15000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;
   if(view==="times"){renderTimes();checkMoved();loadHadith()}});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  // Ist beim Start eine neue Version fertig, einmal neu laden. Nur kurz nach dem Öffnen und nur auf der Startseite,
+  // damit beim Lesen nichts wegspringt; sonst gilt sie ab dem nächsten Start.
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!had||reloaded||performance.now()>10000||view!=="times"||openSheetEl)return;
+    reloaded=true;location.reload()});
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
