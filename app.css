@@ -120,6 +120,8 @@ svg{flex:none}
    in der App liegt der Himmel unter der Statusleiste, daher dort volle --tint und Verlauf/Licht erst ab der Statusleiste. */
 .atmo{position:absolute;top:0;left:0;right:0;height:var(--sky,calc(640px + env(safe-area-inset-top,0px)));z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 600ms ease}
 body.on-times .atmo{opacity:1}
+/* Eigene Ebene: ändert sich Text darüber (Tageswechsel, Countdown), wird der Himmel nicht neu gezeichnet */
+body.on-times .atmo{will-change:transform}
 /* Lichtfläche bleibt komplett im sichtbaren Bereich (kein Weichzeichner, keine Ränder über den Bildschirm hinaus),
    damit sie auch in der Homescreen-App ab oben sichtbar ist */
 /* Ganzer Himmel: ein Verlauf je Tageszeit, reicht bis unter die Gebetsliste und läuft in Graphit aus */
