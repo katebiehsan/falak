@@ -3,10 +3,10 @@
 @font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 /* Sama – Graphit (#191919), SF Pro (wie Karteikarten und Kalorientracker), ruhige Grautöne. Ein Akzent: Grün für „jetzt“. Flache Bedienelemente ohne Glas. */
 :root{
-  --bg:#191919;--raise:#1a1a1d;
+  --bg:#191919;--raise:#202020;
   /* Apple (dunkel): Flächen, gedrückte Flächen und Rahmen für Sheets, runde Knöpfe, Hinweise */
-  --surface:#1c1c1e;--raised:#2c2c2e;--edge:#38383a;
-  --fg:#eeeeee;--fg-2:#a1a1a8;--fg-3:#7a7a80;--fg-4:#3a3a3f;
+  --surface:#202020;--raised:#2a2a2a;--edge:#363636;
+  --fg:#eeeeee;--fg-2:#9c9c9c;--fg-3:#818181;--fg-4:#3a3a3a;
   --line:rgba(255,255,255,.07);
   --accent:#4CC38A;--accent-soft:rgba(76,195,138,.10);
   --hl-yellow:rgba(230,195,92,.13);--hl-green:rgba(76,195,138,.12);--hl-blue:rgba(106,168,240,.13);--hl-pink:rgba(229,138,184,.12);
@@ -19,7 +19,7 @@
   --ar-size:24px;
   /* Glas-Rezept (gleich in Second Brain, Sama, Quicknote): dunkles Glas, Kante nur oben, Abdunklung dahinter */
   --sep:rgba(38,38,38,.6);--sep-w:.5px;
-  --glass:rgba(28,28,30,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
+  --glass:rgba(32,32,32,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -74,12 +74,12 @@ svg{flex:none}
 .hero h1{margin:0;font-family:var(--font-display);font-size:56px;line-height:1;font-weight:500;letter-spacing:-.035em;min-width:0}
 .top-l{display:flex;align-items:baseline;gap:10px;min-width:0}
 .next{margin:0;font-size:17px;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.next b{color:#c7c7cc;font-weight:500}
+.next b{color:#c8c8c8;font-weight:500}
 .next b i{font-style:normal;font-size:13px;font-weight:400;color:var(--fg-3)}
 /* Besonderer Tag: reine Textzeile unter der Kapsel, kein Chip */
-.today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#c7c7cc;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
+.today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#c8c8c8;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
 .today:active{transform:none;opacity:.6}
-.today svg{width:16px;height:16px;flex:none;color:#c7c7cc}
+.today svg{width:16px;height:16px;flex:none;color:#c8c8c8}
 /* Startseite ohne graue Kästen: „Demnächst“ nur mit Linien */
 .upcoming.list{background:none;padding:0;margin:0 -12px;border-radius:0}
 .upcoming.list .item{padding-left:12px;padding-right:12px}
@@ -170,7 +170,7 @@ body.ph-isha .nightsky{opacity:1}
 /* „Demnächst“: nur Titel und Abstand, das Datum steht in der Liste hinter dem Titel */
 .upcoming .ev>span{display:none}
 /* Kopfzeile antippbar: Unterstreichung nur unter dem Wort, beim Drücken hell */
-.tt{font-size:13px;font-weight:500;color:var(--fg-3);letter-spacing:.01em;padding:14px 0;text-decoration:underline;text-decoration-color:#38383a;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 160ms ease}
+.tt{font-size:13px;font-weight:500;color:var(--fg-3);letter-spacing:.01em;padding:14px 0;text-decoration:underline;text-decoration-color:#363636;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 160ms ease}
 .tt:active{color:var(--fg);transition-duration:0ms}
 .ev{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ev b{font-size:17px;font-weight:500}
@@ -330,7 +330,7 @@ body.ph-isha .nightsky{opacity:1}
 /* geschlossen per visibility ausgeblendet: Safari 26 würde sonst die Farbe dieser fixierten Fläche für den Bereich oben übernehmen */
 .scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);opacity:0;pointer-events:none;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms;touch-action:none}
 .scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity 200ms ease,visibility 0s}
-/* Sheets sind Glas (Rezept aus Second Brain, Tokens --glass in :root) mit Abdunklung dahinter. Flache Option: <html class="sheets-flat"> setzen (index.html), dann Apples #1c1c1e ohne Unschärfe. */
+/* Sheets sind Glas (Rezept aus Second Brain, Tokens --glass in :root) mit Abdunklung dahinter. Flache Option: <html class="sheets-flat"> setzen (index.html), dann Apples #202020 ohne Unschärfe. */
 /* Ziehen: Seite dahinter bleibt stehen (kein Scrollen, keine Safari-Leiste), nur die Liste im Sheet scrollt (touch-action) */
 .sheet{will-change:transform;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:21;max-width:520px;margin:0 auto;max-height:82vh;max-height:82dvh;display:flex;flex-direction:column;gap:14px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-radius:30px;box-shadow:var(--glass-shadow);padding:8px 20px 20px;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform 240ms var(--ease-out),visibility 0s linear 240ms;touch-action:none}
 .sheets-flat .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--edge);box-shadow:none}
