@@ -12,8 +12,19 @@ function applyPrefs(){
 function initQuran(){
   if(qrInit)return;qrInit=true;applyPrefs();updateMarksCount();
   if(surahList){renderIndex()}
-  fetch(API+"/surah").then(r=>r.json()).then(j=>{if(j&&j.data){surahList=j.data.map(s=>({n:s.number,ar:s.name,en:s.englishName,m:SURAH_DE[s.number-1]||s.englishNameTranslation,c:s.numberOfAyahs,r:s.revelationType}));store.set("surahs",surahList);renderIndex()}})
+  fetch(API+"/surah").then(r=>r.json()).then(j=>{if(j&&j.data){surahList=j.data.map(s=>({n:s.number,ar:s.name,en:s.englishName,m:SURAH_DE[s.number-1]||s.englishNameTranslation,c:s.numberOfAyahs,r:s.revelationType}));store.set("surahs",surahList);renderIndex();setTimeout(vorab,3000)}})
    .catch(()=>{if(!surahList)$("surahs").innerHTML=`<p class="empty">Keine Verbindung. Die Suren-Liste wird geladen, sobald du online bist.</p>`});
+}
+// Nach dem ersten Öffnen alle Suren nacheinander in den Offline-Speicher holen (nur was fehlt, mit Pausen; bei einem Fehler geht es beim nächsten Mal weiter)
+async function vorab(){
+  if(!("caches" in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;
+  try{const c=await caches.open("falak-data");
+    for(let n=1;n<=114;n++){
+      const u=`${API}/surah/${n}/editions/${EDS}`;if(await c.match(u))continue;
+      if(!navigator.onLine||document.hidden)return;
+      const r=await fetch(u);if(!r.ok)return;await new Promise(f=>setTimeout(f,400));
+    }
+  }catch(e){}
 }
 const SURAH_DE=["Die Eröffnende", "Die Kuh", "Die Sippe Imrans", "Die Frauen", "Der Tisch", "Das Vieh", "Die Höhen", "Die Beute", "Die Reue", "Yunus", "Hud", "Yusuf", "Der Donner", "Ibrahim", "Al-Hidschr", "Die Bienen", "Die Nachtreise", "Die Höhle", "Maryam", "Ta-Ha", "Die Propheten", "Die Pilgerfahrt", "Die Gläubigen", "Das Licht", "Die Unterscheidung", "Die Dichter", "Die Ameisen", "Die Geschichte", "Die Spinne", "Die Römer", "Luqman", "Die Niederwerfung", "Die Gruppierungen", "Saba", "Der Erschaffer", "Ya-Sin", "Die sich Reihenden", "Sad", "Die Scharen", "Der Vergebende", "Ausführlich dargelegt", "Die Beratung", "Der Goldschmuck", "Der Rauch", "Die Kniende", "Die Sanddünen", "Muhammad", "Der Sieg", "Die Gemächer", "Qaf", "Die Aufwirbelnden", "Der Berg", "Der Stern", "Der Mond", "Der Allerbarmer", "Das eintreffende Ereignis", "Das Eisen", "Der Streit", "Die Versammlung", "Die Geprüfte", "Die Reihe", "Der Freitag", "Die Heuchler", "Die Übervorteilung", "Die Scheidung", "Das Verbot", "Die Herrschaft", "Das Schreibrohr", "Die fällige Stunde", "Die Himmelswege", "Nuh", "Die Dschinn", "Der Eingehüllte", "Der Zugedeckte", "Die Auferstehung", "Der Mensch", "Die Entsandten", "Die Kunde", "Die Entreißenden", "Er runzelte die Stirn", "Das Umschlingen", "Das Zerbrechen", "Die das Maß Kürzenden", "Das Zerreißen", "Die Türme", "Der Pochende", "Der Höchste", "Die Überdeckende", "Die Morgendämmerung", "Die Stadt", "Die Sonne", "Die Nacht", "Der Vormittag", "Das Auftun", "Die Feige", "Das Anhängsel", "Die Bestimmung", "Der klare Beweis", "Das Beben", "Die Rennenden", "Das Verhängnis", "Die Vermehrung", "Die Zeit", "Der Stichler", "Der Elefant", "Quraisch", "Die Hilfeleistung", "Die Fülle", "Die Ungläubigen", "Die Hilfe", "Die Palmfasern", "Die Aufrichtigkeit", "Das Frühlicht", "Die Menschen"];
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
@@ -117,16 +128,19 @@ async function openSurah(n,ayah){
   $("verses").innerHTML=h;applyPrefs();
   if(!(ayah&&ayah>1))introAnim();
   if(ayah&&ayah>1){const el=$("v"+ayah);if(el){el.scrollIntoView({block:"start"});el.classList.add("flash")}}
-  watchReading(n);
+  watchReading(n,ayah);
   if(first<s.verses.length)requestAnimationFrame(()=>fillVerses(s,first,tok));
 }
-function watchReading(n){
+// „Zuletzt gelesen“ bleibt stehen, wenn du nur nachschlägst: Erst nach 5 Versen (oder über „Zuletzt gelesen“ geöffnet) zählt es als Lesen
+let liest=true,von=1;
+function watchReading(n,ab){
+  von=ab||1;liest=!resume||(resume.s===n&&resume.a===von);
   if(io)io.disconnect();let t;
   const vis=ioVis=new Set(); // Verse im sichtbaren Bereich (unter der Kopfzeile), nach Meldungen des Beobachters gepflegt
   io=new IntersectionObserver(es=>{
     es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));
     if(!vis.size)return;clearTimeout(t);
-    t=setTimeout(()=>{let a=Infinity;vis.forEach(v=>{a=Math.min(a,+v.dataset.a)});resume={s:n,a};store.set("resume",resume)},600);
+    t=setTimeout(()=>{let a=Infinity;vis.forEach(v=>{a=Math.min(a,+v.dataset.a)});if(!liest&&a-von>=5)liest=true;if(!liest)return;resume={s:n,a};store.set("resume",resume)},600);
   },{rootMargin:"-80px 0px 0px 0px"});
   document.querySelectorAll("#verses .verse").forEach(v=>io.observe(v));
 }

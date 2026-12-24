@@ -5,9 +5,9 @@
 :root{
   --bg:#191919;--raise:#1f1f1f;
   /* Apple (dunkel): Flächen, gedrückte Flächen und Rahmen für Sheets, runde Knöpfe, Hinweise */
-  --surface:#1f1f1f;--raised:#3b3b3b;--edge:#222222;
+  --surface:#1f1f1f;--raised:#3b3b3b;--edge:#ffffff0a;
   --fg:#efefef;--fg-2:#9c9c9c;--fg-3:#828282;--fg-4:#3b3b3b;
-  --line:#222222;
+  --line:#ffffff0a;
   --accent:#257de0;--accent-text:#84b9f3;--accent-soft:rgba(37,125,224,.10);
   --hl-yellow:rgba(230,195,92,.13);--hl-green:rgba(76,195,138,.12);--hl-blue:rgba(106,168,240,.13);--hl-pink:rgba(229,138,184,.12);
   --sw-yellow:#E6C35C;--sw-green:#4CC38A;--sw-blue:#6AA8F0;--sw-pink:#E58AB8;
@@ -18,7 +18,7 @@
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   --ar-size:24px;
   /* Glas-Rezept (gleich in Second Brain, Sama, Quicknote): dunkles Glas, Kante nur oben, Abdunklung dahinter */
-  --sep:#222222;--sep-w:.5px;
+  --sep:#ffffff0a;--sep-w:.5px;
   --glass:rgba(48,48,48,.3);--glass-blur:blur(10px) saturate(200%);--glass-shadow:inset 0 .5px 0 rgba(255,255,255,.15),0 8px 32px rgba(0,0,0,.4);--scrim:rgba(0,0,0,.5);
   color-scheme:dark;
 }
@@ -102,17 +102,17 @@ svg{flex:none}
 .prow:nth-child(4):not(:last-child)::before{background:rgba(255,255,255,.027)}
 .prow.cur{color:var(--fg)}
 .prow.past{color:rgba(255,255,255,.10)}
-.prow.up{color:rgba(255,255,255,.17)}
+.prow.up{color:rgba(255,255,255,var(--kommt,.42))}
 /* nächstes Gebet (auf das der Countdown zielt) etwas heller als die übrigen kommenden */
-.prow.nx{color:rgba(235,235,245,.38)}
+.prow.nx{color:rgba(255,255,255,var(--naechst,.62))}
 /* gedrückt oder ausgewählt: volle Helligkeit statt grauer Box (Zeilen sind schon bei 20/40, Dimmen wäre unsichtbar) */
 .prow:active,.prow.sel{color:var(--fg)}
 .prow:active{transform:none;transition:color 1ms linear 110ms}
 /* Beim Wischen soll keine Zeile aufleuchten */
 .swiping .prow:not(.cur):not(.sel):active{transition:none}
 .swiping .prow.past:not(.sel):active{color:rgba(255,255,255,.10)}
-.swiping .prow.up:not(.sel):active{color:rgba(255,255,255,.17)}
-.swiping .prow.nx:not(.sel):active{color:rgba(235,235,245,.38)}
+.swiping .prow.up:not(.sel):active{color:rgba(255,255,255,var(--kommt,.42))}
+.swiping .prow.nx:not(.sel):active{color:rgba(255,255,255,var(--naechst,.62))}
 .swiping .prow:not(.cur):not(.past):not(.up):not(.nx):not(.sel):active{color:inherit}
 #v-times{touch-action:pan-y}
 /* Himmel im oberen Drittel: weich verwischtes Licht je nach Tageszeit, nachts Sterne. Läuft mit der Seite mit.
@@ -205,7 +205,7 @@ body.ph-isha .nightsky{opacity:1}
 .hn{display:grid}
 .hn>*{grid-area:1/1;transition:opacity 180ms ease,transform 220ms var(--ease-out)}
 /* Fußzeile: Quran, darunter Ort · Datum; der Ort ist antippbar (GPS). Woanders: „Du bist in Hamburg · Aktualisieren“ ersetzt die Zeile */
-.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;border-top:1px solid #222222;border-bottom:1px solid #222222}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 0;text-align:left;border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a}
 .qrow:active{transform:none;opacity:.4;transition-duration:0ms}
 .qr-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .qr-t b{font-size:17px;font-weight:500;color:var(--fg)}
@@ -345,7 +345,7 @@ body.ph-isha .nightsky{opacity:1}
 .sheet h3{margin:0;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:-.02em}
 .sheet .list{background:rgba(255,255,255,.04)}
 .locq{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--edge);color:#efefef;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
-.locq::placeholder{color:rgba(235,235,245,.3)}
+.locq::placeholder{color:#828282}
 .locq:focus{outline:none;border-color:var(--fg-3)}
 .status{margin:-4px 0 0;font-size:13px;color:var(--fg-3);line-height:1.45}
 .status.err{color:#f49090}
@@ -372,7 +372,7 @@ body.ph-isha .nightsky{opacity:1}
 .toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:17px;cursor:pointer}
 .toggle:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--sep-w);background:var(--sep)}
 .toggle input{position:absolute;opacity:0;pointer-events:none}
-.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform 240ms var(--ease-out)}
+.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#efefef;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform 240ms var(--ease-out)}
 .toggle input:checked + i{background:var(--accent)}
 .toggle input:checked + i::after{transform:translateX(20px)}
 .toggle input:focus-visible + i{outline:2px solid var(--accent);outline-offset:2px}
@@ -392,7 +392,7 @@ body.ph-isha .nightsky{opacity:1}
   .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--edge)}
 }
 @media (prefers-contrast:more){
-  .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #222222;box-shadow:none}
+  .sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #ffffff0a;box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){
   .qarrow,.qgo,.nl>*,.hn>*,.dgrid>*{transition:none}
