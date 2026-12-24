@@ -77,7 +77,8 @@ svg{flex:none}
 .next b{color:#efefef;font-weight:500}
 .next b i{font-style:normal;font-size:13px;font-weight:400;color:var(--fg-3)}
 /* Besonderer Tag: reine Textzeile unter der Kapsel, kein Chip */
-.today{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#efefef;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
+.today{position:relative;margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 2px;color:#efefef;font-size:15px;font-weight:500;text-align:left;transition:color 160ms ease}
+.today::before{content:"";position:absolute;inset:-8px}
 .today:active{transform:none;opacity:.6}
 .today svg{width:16px;height:16px;flex:none;color:#efefef}
 /* Startseite ohne graue Kästen: „Demnächst“ nur mit Linien */
